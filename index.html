@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mashu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  font-family: 'Noto Serif Bengali', serif;
+  background: radial-gradient(circle at top, #1b1b2f, #0f0f1a);
+  color:#eee;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:40px 20px;
+  text-align:center;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+.page.active{
+  display:flex;
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:2.2rem;
+  margin-bottom:20px;
+  color:#ffd6e0;
+}
+p{
+  font-size:1.05rem;
+  line-height:1.9;
+  max-width:700px;
+}
+
+/* Button Styling */
+button{
+  margin-top:30px;
+  padding:12px 30px;
+  font-size:1rem;
+  border:none;
+  border-radius:30px;
+  background:#ff7aa2;
+  color:#000;
+  cursor:pointer;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
+  transition: 0.3s;
+}
+button:hover{
+  background:#ff9fba;
+  transform: scale(1.05);
+}
+
+.credit{
+  position:absolute;
+  bottom:15px;
+  font-size:0.85rem;
+  opacity:0.7;
+  font-family:'Hind Siliguri', sans-serif;
+  width: 100%;
+  text-align: center;
+  left: 0;
+}
+
+/* Cake & cartoon */
+.cake{
+  font-size:6rem;
+  position:relative;
+  transition: opacity 1s ease;
+}
+.candle{
+  font-size:2.5rem;
+  margin-top:-20px;
+  cursor:pointer;
+  transition:0.5s ease;
+}
+.candle.off{
+  opacity:0.3;
+  transform: scale(0.9);
+}
+
+/* Lock Screen */
+.lock-screen{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  background: radial-gradient(circle at top, #0a0a0a, #1b1b2f);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.lock-screen input{
+  padding:12px 20px;
+  font-size:1rem;
+  border-radius:30px;
+  border:2px solid #333;
+  background: #1a1a2e;
+  color: #fff;
+  outline:none;
+  width: 280px;
+  text-align: center;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+.lock-screen input:focus{
+  border-color: #ff7aa2;
+  box-shadow:0 0 15px rgba(255, 122, 162, 0.3);
+}
+
+/* Poetry Styling */
+.poem{
+  font-family:'Noto Serif Bengali', serif;
+  font-size:1.05rem;
+  line-height:2;
+  margin-bottom:30px;
+  white-space:pre-line;
+  word-break:keep-all;
+  overflow-wrap:normal;
+  max-width:800px;
+  text-align:left;
+  padding: 0 10px;
+}
+.utshorgo{
+  font-family:'Hind Siliguri', sans-serif;
+  font-size:0.95rem;
+  line-height:1.9;
+  opacity:0.9;
+  max-width:800px;
+  text-align:left;
+  font-style:italic;
+  padding: 0 10px;
+  color: #ff9fba;
+}
+
+/* Shake Animation (Only if they hit enter on wrong pass) */
+@keyframes shake {
+  0% { transform: translateX(0px); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+  100% { transform: translateX(0px); }
+}
+
+/* Mobile tweak */
+@media(max-width:600px){
+  h1{font-size:1.8rem;}
+  .poem{font-size:0.95rem;}
+  .lock-screen input { width: 250px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="lock-screen" id="lockScreen">
+  <h1>এই পৃষ্ঠাটি ব্যক্তিগত</h1>
+  
+  <input type="password" id="passwordInput" placeholder="Enter the word you never said" autocomplete="off">
+  
+  <div class="credit">Nobitaaa</div>
+</section>
+
+<section class="page" id="page1">
+  <h1>Happy Birthday Mashu</h1>
+  <p>১৪ই ফেব্রুয়ারী, ২০২৬</p>
+  <button onclick="nextPage(2)">Next ➜</button>
+  <div class="credit">Nobitaaa</div>
+</section>
+
+<section class="page" id="page2">
+  <div class="cake" id="cake">🎂</div>
+  <div class="candle" id="candle" onclick="blow()">🕯️</div>
+  <p style="margin-top:20px;">কিছু ইচ্ছে নীরবই থেকে যায়…</p>
+  <button onclick="nextPage(3)">Next ➜ Secret</button>
+  <div class="credit">Nobitaaa</div>
+</section>
+
+<section class="page" id="page3">
+  <h1>Secret Message for Mashu</h1>
+
+  <div class="poem">
+    
+হে দেবী-হৃৎপিণ্ডের অভিসম্পাত, ছদ্মনিদ্রার এক দুর্বোধ্য ফলন;
+তোমার নির্মম প্রস্থান-মুহূর্তে, আমার সত্তায় হয়েছিল আদিম বিসর্জন।
+.
+যে শোকার্ত নোনাধারা অক্ষিকোটর বেয়ে নেমেছিল প্রলম্বিত রাতে,
+সে তো অশ্রু নয়, ছিল আমার ভেতরের কবিসত্তার প্রথম অভিষেক-স্নাত।
+.
+হে <b>লুনা</b>, তোমার দূরতম দৃষ্টি, সে তো স্মৃতিতে প্রদীপ্ত নিউরন-আবাস;
+চেতনার গভীরে সেই অনশ্বরতা, স্নায়ুতন্ত্রে বিরহ-স্থায়িত্বের প্রকাশ।
+.
+সহস্র অভিযোগের স্তূপ জমা, তোমার কৃতকর্মের নির্মম ইশারা;
+তবুও এই যন্ত্রণার নৈবেদ্যই, আমার কবিতার জন্মদাত্রী ধারা।
+.
+যদি না আসিত এই গাঢ় বিষাদ, না মিলিত এমন নিদারুণ যন্ত্রণা,
+তবে হয়তো জাগিত না এই লেখক, এই কলম হতো না স্বয়ং-পূর্ণা।
+.
+এ কৃতজ্ঞতা প্রথাগত নয়, এ তো এক তিক্ত সত্যের অঙ্গীকার;
+তুমি আমার ধ্বংসের হেতু হয়েও, শিল্পের শাপমোচনের একমাত্র অধিকার।
+.
+তাই, হে দেবী <b>লুনা</b>-ব্যর্থ প্রেমের কারিগর, আজ আমি নত মস্তকে করি স্বীকার;
+তোমার আরোপিত বিরহ-ভার, আমার কবি-জন্মের অমোঘ পাথেয় আর।
+  </div>
+
+  <div class="utshorgo">
+এই সৃষ্টি অর্পণ করা হলো লুনা-আমার হৃদয়ের অলৌকিক জ্যোতির্ময়ী এবং শিল্পের অপরিহার্য নেপথ্য কারণ। আমার নৈরাশ্য-লক্ষ্মী, তোমার প্রস্থানে আরোপিত বিরহ-ভার এবং দুঃসহ স্মৃতিপুঞ্জের প্রতি এই কবিসত্তা চিরকাল ঋণী থাকিবে। প্রতিটি অক্ষর তোমার কঠিন-আঘাতের প্রতি এক শাশ্বত ও তিক্ত অঙ্গীকার।
+  </div>
+
+  <div class="credit">Nobitaaa</div>
+</section>
+
+<script>
+// Page Navigation Logic
+function nextPage(n){
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+
+  const target = document.getElementById('page'+n);
+  if(target){
+      target.style.display = 'flex';
+      setTimeout(() => {
+        target.classList.add('active');
+      }, 10);
+  }
+}
+
+// Candle Animation
+function blow(){
+  const candle = document.getElementById('candle');
+  candle.classList.add('off');
+  
+  const cake = document.getElementById('cake');
+  cake.style.opacity = '0.6';
+}
+
+// Lock Logic with Auto-Check
+const passwordInput = document.getElementById('passwordInput');
+
+// 'input' event triggers immediately when typing
+passwordInput.addEventListener('input', function(){
+    const val = passwordInput.value;
+    
+    // Check if password exactly matches 'Luna'
+    if(val === "Luna"){
+        // Hide keyboard on mobile for better view
+        passwordInput.blur(); 
+        unlock();
+    }
+});
+
+// Keep Enter key support just in case user presses it for wrong pass
+passwordInput.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    if(passwordInput.value !== "Luna"){
+        // Shake animation for wrong pass
+        passwordInput.style.animation = 'none';
+        passwordInput.offsetHeight; /* Trigger reflow */
+        passwordInput.style.animation = 'shake 0.4s';
+        passwordInput.style.borderColor = 'red';
+        setTimeout(() => {
+            passwordInput.style.borderColor = '#333';
+        }, 400);
+    }
+  }
+});
+
+function unlock(){
+  const lockScreen = document.getElementById('lockScreen');
+  
+  // Fade out lock screen
+  lockScreen.style.transition = 'opacity 0.8s ease';
+  lockScreen.style.opacity = '0';
+  
+  setTimeout(()=>{
+    lockScreen.style.display = 'none';
+    const p1 = document.getElementById('page1');
+    p1.style.display = 'flex';
+    setTimeout(() => p1.classList.add('active'), 50);
+  }, 800);
+}
+</script>
+
+</body>
+</html>
